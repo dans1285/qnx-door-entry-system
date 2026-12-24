@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Door Entry System - Project Report</title>
+<style>
+  @page { size: letter; margin: 0.4in 0.45in; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 8.9pt; line-height: 1.32; color: #1e293b; margin: 0; }
+  header { border-bottom: 3px solid #0f766e; padding-bottom: 6px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: flex-end; }
+  h1 { font-size: 19pt; margin: 0; color: #0f172a; letter-spacing: -0.3px; }
+  .sub { font-size: 10pt; color: #0f766e; font-weight: 600; margin-top: 2px; }
+  .meta { text-align: right; font-size: 8.6pt; color: #475569; line-height: 1.5; }
+  .meta b { color: #0f172a; }
+  .tags { margin: 0 0 8px; }
+  .tags span { display: inline-block; background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59; border-radius: 10px; padding: 1px 8px; font-size: 8pt; margin-right: 4px; }
+  img.diagram { width: 100%; max-height: 3.75in; object-fit: contain; border: 1px solid #e2e8f0; border-radius: 6px; display: block; }
+  .cols { column-count: 2; column-gap: 0.28in; margin-top: 8px; }
+  h2 { font-size: 10.5pt; color: #0f766e; margin: 0 0 3px; text-transform: uppercase; letter-spacing: 0.6px; break-after: avoid; }
+  section { margin-bottom: 7px; }
+  p { margin: 0 0 4px; }
+  ul { margin: 0; padding-left: 15px; }
+  li { margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+  td, th { border-bottom: 1px solid #e2e8f0; padding: 2px 4px; text-align: left; vertical-align: top; }
+  th { color: #475569; font-weight: 600; }
+  .ok { color: #15803d; font-weight: 700; }
+  code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f1f5f9; padding: 0 3px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Door Entry System</h1>
+    <div class="sub">Real-time airlock controller on QNX Neutrino</div>
+  </div>
+  <div class="meta">
+    <b>Daniel Sefu</b> · danielsefu10@gmail.com<br>
+    github.com/dans1285/qnx-door-entry-system<br>
+    Project report · 2026
+  </div>
+</header>
+<div class="tags"><span>C</span><span>QNX Neutrino 7.1</span><span>Message passing IPC</span><span>Finite state machine</span><span>Client / server</span></div>
+
+<img class="diagram" src="state-machine.svg" alt="Controller state machine">
+
+<div class="cols">
+  <section>
+    <h2>Objective</h2>
+    <p>Control a secure two-door airlock where a badge scanner, a weight scale, door sensors, and a guard's lock controls must work in a strict order. Only one door may be unlocked at a time, every person must be identified and weighed on the way in, and no step can be skipped or reordered, even if a sensor sends an unexpected signal.</p>
+  </section>
+  <section>
+    <h2>System Design</h2>
+    <p>Three independent QNX processes form a pipeline: <code>des_inputs</code> reads events, <code>des_controller</code> decides, and <code>des_display</code> reports. They exchange one fixed-size message type over QNX channels with <code>MsgSend</code>, <code>MsgReceive</code>, and <code>MsgReply</code>. Because <code>MsgSend</code> blocks until a reply, every event is handled to completion before the next one is accepted.</p>
+    <p>The controller is a Moore machine. Each state is a C function that prints its status on entry and returns the next state function, so the main loop is just <code>state = state();</code>.</p>
+  </section>
+  <section>
+    <h2>Key Engineering Decisions</h2>
+    <ul>
+      <li><b>Door as data, not states.</b> Left and right doors share one set of states, and a side index selects the right commands and messages. This keeps the machine at 9 states instead of about 16.</li>
+      <li><b>Reply-blocking handshake.</b> The controller holds the input process's reply until the display confirms the status line, which guarantees ordered output across three processes.</li>
+      <li><b>Fail-safe input handling.</b> Any event the current state is not waiting for is acknowledged and ignored, so a faulty sensor cannot advance the sequence.</li>
+      <li><b>Global stop.</b> <code>exit</code> is accepted in every state and shuts down all three processes cleanly.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Verification</h2>
+    <p>Run on a QNX Neutrino 7.1 x86_64 virtual machine with a scripted session:</p>
+    <table>
+      <tr><th>Scenario</th><th>Result</th></tr>
+      <tr><td>Entry, left to right, with weigh-in</td><td class="ok">Pass</td></tr>
+      <tr><td>Exit, right to left</td><td class="ok">Pass</td></tr>
+      <tr><td>Out-of-order event (open before unlock)</td><td class="ok">Ignored</td></tr>
+      <tr><td>Unknown command</td><td class="ok">Ignored</td></tr>
+      <tr><td><code>exit</code>, then check <code>pidin</code></td><td class="ok">0 processes left</td></tr>
+      <tr><td><code>qcc -Wall -Wextra</code> build</td><td class="ok">0 warnings</td></tr>
+    </table>
+  </section>
+  <section>
+    <h2>Challenges and Lessons</h2>
+    <ul>
+      <li><b>Ordering across processes:</b> if the controller replied to the input process immediately, its next prompt could appear before the status line. Delaying the reply until the display acknowledges solves this with no locks or sleeps.</li>
+      <li><b>Strict build:</b> a clean command-line <code>qcc</code> build exposed a missing <code>&lt;errno.h&gt;</code> include for <code>EOK</code>. All three programs now build with zero warnings under <code>-Wall -Wextra</code>.</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>
