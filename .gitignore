@@ -1,0 +1,8 @@
+# QNX / Momentics build output
+build/
+*.o
+*.d
+
+# IDE metadata
+.metadata/
+.launches/
