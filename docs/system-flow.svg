@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 840" width="1300" height="840" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="aGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="1300" height="840" fill="#ffffff"/>
+
+  <text x="40" y="48" font-size="26" font-weight="700" fill="#0f172a">Door Entry System: How It Works</text>
+  <text x="40" y="74" font-size="14" fill="#475569">A secure two-door airlock. Only one door is ever open, every person is identified and weighed, and a guard approves each door.</text>
+
+  <!-- ===== A. Physical system ===== -->
+  <text x="40" y="112" font-size="13" font-weight="700" fill="#2563eb" letter-spacing="1">A · WHAT IS BEING CONTROLLED</text>
+
+  <rect x="40" y="126" width="290" height="160" rx="10" fill="#f1f5f9"/>
+  <text x="185" y="150" font-size="13" font-weight="700" fill="#64748b" text-anchor="middle">OUTSIDE</text>
+  <rect x="346" y="126" width="414" height="160" fill="#ecfeff"/>
+  <text x="553" y="150" font-size="13" font-weight="700" fill="#0e7490" text-anchor="middle">AIRLOCK CHAMBER</text>
+  <rect x="776" y="126" width="290" height="160" rx="10" fill="#f1f5f9"/>
+  <text x="921" y="150" font-size="13" font-weight="700" fill="#64748b" text-anchor="middle">INSIDE (secure area)</text>
+
+  <!-- doors -->
+  <rect x="330" y="126" width="16" height="160" fill="#d97706"/>
+  <text x="338" y="120" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">LEFT DOOR</text>
+  <rect x="760" y="126" width="16" height="160" fill="#d97706"/>
+  <text x="768" y="120" font-size="12" font-weight="700" fill="#b45309" text-anchor="middle">RIGHT DOOR</text>
+
+  <!-- badge readers -->
+  <rect x="236" y="172" width="80" height="40" rx="6" fill="#2563eb"/>
+  <text x="276" y="189" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">Badge</text>
+  <text x="276" y="204" font-size="11" fill="#ffffff" text-anchor="middle">reader L</text>
+  <rect x="790" y="172" width="80" height="40" rx="6" fill="#2563eb"/>
+  <text x="830" y="189" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">Badge</text>
+  <text x="830" y="204" font-size="11" fill="#ffffff" text-anchor="middle">reader R</text>
+
+  <!-- scale -->
+  <rect x="488" y="236" width="130" height="30" rx="6" fill="#2563eb"/>
+  <text x="553" y="256" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="700">Weight scale</text>
+  <text x="553" y="190" font-size="12" fill="#0e7490" text-anchor="middle">Door sensors report open / closed</text>
+  <text x="553" y="208" font-size="12" fill="#0e7490" text-anchor="middle">on both doors</text>
+
+  <!-- person -->
+  <g fill="#0f172a">
+    <circle cx="110" cy="200" r="11"/>
+    <rect x="100" y="214" width="20" height="38" rx="8"/>
+  </g>
+  <path d="M135,232 H226" stroke="#0f172a" stroke-width="2" marker-end="url(#a)" fill="none"/>
+  <text x="80" y="276" font-size="11" fill="#475569">Enter: left → right</text>
+  <text x="890" y="276" font-size="11" fill="#475569">Leave: right → left</text>
+
+  <!-- guard station -->
+  <rect x="1100" y="126" width="160" height="160" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="1180" y="156" font-size="13" font-weight="700" fill="#b45309" text-anchor="middle">GUARD STATION</text>
+  <text x="1180" y="182" font-size="12" fill="#78350f" text-anchor="middle">Locks and unlocks</text>
+  <text x="1180" y="200" font-size="12" fill="#78350f" text-anchor="middle">each door on</text>
+  <text x="1180" y="218" font-size="12" fill="#78350f" text-anchor="middle">request</text>
+  <text x="1180" y="254" font-size="11" fill="#b45309" text-anchor="middle" font-family="Consolas, monospace">glu gll gru grl</text>
+  <path d="M1180,286 V302 H338 V288" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
+  <path d="M768,302 V288" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#a)"/>
+  <text x="553" y="318" font-size="11" fill="#b45309" text-anchor="middle">guard controls both door locks</text>
+
+  <!-- ===== B. Software wiring ===== -->
+  <text x="40" y="350" font-size="13" font-weight="700" fill="#2563eb" letter-spacing="1">B · HOW THE SOFTWARE IS WIRED (3 separate processes on QNX Neutrino)</text>
+
+  <g filter="url(#s)">
+    <rect x="40" y="368" width="250" height="170" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="350" y="368" width="250" height="170" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="660" y="368" width="280" height="170" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2.5"/>
+    <rect x="1000" y="368" width="260" height="170" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  </g>
+  <path d="M350,380 a12,12 0 0 1 12,-12 h226 a12,12 0 0 1 12,12 v24 h-250 z" fill="#2563eb"/>
+  <path d="M660,380 a12,12 0 0 1 12,-12 h256 a12,12 0 0 1 12,12 v24 h-280 z" fill="#0f766e"/>
+  <path d="M1000,380 a12,12 0 0 1 12,-12 h236 a12,12 0 0 1 12,12 v24 h-260 z" fill="#7c3aed"/>
+
+  <text x="165" y="392" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">FIELD SIGNALS</text>
+  <g font-size="12" fill="#334155">
+    <text x="58" y="420">• Badge ID</text><text x="200" y="420" font-family="Consolas, monospace" fill="#2563eb">ls rs</text>
+    <text x="58" y="442">• Weight</text><text x="200" y="442" font-family="Consolas, monospace" fill="#2563eb">ws</text>
+    <text x="58" y="464">• Door open/closed</text><text x="200" y="464" font-family="Consolas, monospace" fill="#0f766e">lo ro lc rc</text>
+    <text x="58" y="486">• Guard command</text><text x="200" y="486" font-family="Consolas, monospace" fill="#d97706">g*</text>
+    <text x="58" y="516" fill="#64748b" font-style="italic">Simulated by keyboard input</text>
+  </g>
+
+  <text x="475" y="392" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">INPUT INTERFACE</text>
+  <text x="475" y="430" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle" font-family="Consolas, monospace">des_inputs</text>
+  <g font-size="12.5" fill="#334155" text-anchor="middle">
+    <text x="475" y="458">Reads each event and its value</text>
+    <text x="475" y="478">(ID or weight), packs them into</text>
+    <text x="475" y="498">one message, and waits for</text>
+    <text x="475" y="518">the controller to answer</text>
+  </g>
+
+  <text x="800" y="392" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">DECISION LOGIC</text>
+  <text x="800" y="430" font-size="14" font-weight="700" fill="#065f46" text-anchor="middle" font-family="Consolas, monospace">des_controller</text>
+  <g font-size="12.5" fill="#334155" text-anchor="middle">
+    <text x="800" y="458">State machine: is this the expected</text>
+    <text x="800" y="478">next step? If yes, advance and record</text>
+    <text x="800" y="498">ID / weight / door. If no, ignore it.</text>
+    <text x="800" y="518">Decides which status line to show.</text>
+  </g>
+
+  <text x="1130" y="392" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">STATUS OUTPUT</text>
+  <text x="1130" y="430" font-size="14" font-weight="700" fill="#4c1d95" text-anchor="middle" font-family="Consolas, monospace">des_display</text>
+  <g font-size="12.5" fill="#334155" text-anchor="middle">
+    <text x="1130" y="458">Prints each status line for</text>
+    <text x="1130" y="478">the operator, e.g.</text>
+    <text x="1130" y="500" font-family="Consolas, monospace" font-size="11.5" fill="#4c1d95">Left door unlocked by Guard</text>
+    <text x="1130" y="520">then confirms it was shown</text>
+  </g>
+
+  <!-- forward arrows -->
+  <g stroke="#334155" stroke-width="2.4" fill="none">
+    <line x1="290" y1="440" x2="347" y2="440" marker-end="url(#a)"/>
+    <line x1="600" y1="430" x2="657" y2="430" marker-end="url(#a)"/>
+    <line x1="940" y1="430" x2="997" y2="430" marker-end="url(#a)"/>
+  </g>
+  <g font-size="11" fill="#334155" text-anchor="middle" font-weight="700">
+    <text x="628" y="420">event</text>
+    <text x="968" y="420">status</text>
+  </g>
+  <!-- reply arrows -->
+  <g stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" fill="none">
+    <line x1="657" y1="490" x2="603" y2="490" marker-end="url(#aGrey)"/>
+    <line x1="997" y1="490" x2="943" y2="490" marker-end="url(#aGrey)"/>
+  </g>
+  <g font-size="11" fill="#64748b" text-anchor="middle">
+    <text x="628" y="508">reply</text>
+    <text x="968" y="508">reply</text>
+  </g>
+  <text x="650" y="562" font-size="12" fill="#64748b" text-anchor="middle">Solid arrows: QNX message (MsgSend). The sender stays blocked until the receiver replies (dashed), so events are handled strictly one at a time and in order.</text>
+
+  <!-- ===== C. One event end to end ===== -->
+  <text x="40" y="606" font-size="13" font-weight="700" fill="#2563eb" letter-spacing="1">C · ONE EVENT, START TO FINISH</text>
+
+  <g font-size="12" fill="#334155">
+    <g>
+      <rect x="40" y="620" width="190" height="130" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+      <circle cx="66" cy="646" r="14" fill="#2563eb"/><text x="66" y="651" fill="#fff" font-weight="700" text-anchor="middle" font-size="13">1</text>
+      <text x="88" y="651" font-weight="700" font-size="13">Signal occurs</text>
+      <text x="54" y="680">Guard presses</text>
+      <text x="54" y="698">"unlock left door"</text>
+      <text x="54" y="722" font-family="Consolas, monospace" fill="#d97706">glu</text>
+    </g>
+    <path d="M230,685 H245" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+    <g>
+      <rect x="248" y="620" width="190" height="130" rx="10" fill="#eff6ff" stroke="#2563eb"/>
+      <circle cx="274" cy="646" r="14" fill="#2563eb"/><text x="274" y="651" fill="#fff" font-weight="700" text-anchor="middle" font-size="13">2</text>
+      <text x="296" y="651" font-weight="700" font-size="13">Event sent</text>
+      <text x="262" y="680">Input interface sends</text>
+      <text x="262" y="698">the event and pauses</text>
+      <text x="262" y="716">until it gets an answer</text>
+    </g>
+    <path d="M438,685 H453" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+    <g>
+      <rect x="456" y="620" width="190" height="130" rx="10" fill="#ecfdf5" stroke="#0f766e"/>
+      <circle cx="482" cy="646" r="14" fill="#0f766e"/><text x="482" y="651" fill="#fff" font-weight="700" text-anchor="middle" font-size="13">3</text>
+      <text x="504" y="651" font-weight="700" font-size="13">Validity check</text>
+      <text x="470" y="680">Is this the step the</text>
+      <text x="470" y="698">airlock expects now?</text>
+      <text x="470" y="722" fill="#b91c1c">No: ignore, stay put</text>
+    </g>
+    <path d="M646,685 H661" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+    <g>
+      <rect x="664" y="620" width="190" height="130" rx="10" fill="#ecfdf5" stroke="#0f766e"/>
+      <circle cx="690" cy="646" r="14" fill="#0f766e"/><text x="690" y="651" fill="#fff" font-weight="700" text-anchor="middle" font-size="13">4</text>
+      <text x="712" y="651" font-weight="700" font-size="13">Advance</text>
+      <text x="678" y="680">Yes: move to the next</text>
+      <text x="678" y="698">state and update memory</text>
+      <text x="678" y="716">(ID, weight, door)</text>
+    </g>
+    <path d="M854,685 H869" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+    <g>
+      <rect x="872" y="620" width="190" height="130" rx="10" fill="#f5f3ff" stroke="#7c3aed"/>
+      <circle cx="898" cy="646" r="14" fill="#7c3aed"/><text x="898" y="651" fill="#fff" font-weight="700" text-anchor="middle" font-size="13">5</text>
+      <text x="920" y="651" font-weight="700" font-size="13">Report</text>
+      <text x="886" y="680">Display prints</text>
+      <text x="886" y="698">"Left door unlocked</text>
+      <text x="886" y="716">by Guard" and replies</text>
+    </g>
+    <path d="M1062,685 H1077" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+    <g>
+      <rect x="1080" y="620" width="180" height="130" rx="10" fill="#f8fafc" stroke="#64748b"/>
+      <circle cx="1106" cy="646" r="14" fill="#64748b"/><text x="1106" y="651" fill="#fff" font-weight="700" text-anchor="middle" font-size="13">6</text>
+      <text x="1128" y="651" font-weight="700" font-size="13">Release</text>
+      <text x="1094" y="680">Controller answers the</text>
+      <text x="1094" y="698">input interface; the</text>
+      <text x="1094" y="716">next event can arrive</text>
+    </g>
+  </g>
+
+  <rect x="40" y="772" width="1220" height="44" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="60" y="799" font-size="13" fill="#14532d"><tspan font-weight="700">Safety properties: </tspan>one event at a time · steps cannot be skipped or reordered · status always shown before the next event · "exit" stops every process from any state</text>
+</svg>

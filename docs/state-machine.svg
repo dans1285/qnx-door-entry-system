@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 700" width="1300" height="700" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#334155"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="1300" height="700" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="48" font-size="26" font-weight="700" fill="#0f172a">Door Entry System: Controller State Machine</text>
+  <text x="40" y="74" font-size="14" fill="#475569">Each box is one step of the airlock. Arrows show what must happen next (plain English) and the command that triggers it.</text>
+
+  <!-- START pill -->
+  <rect x="40" y="136" width="100" height="44" rx="22" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="90" y="164" font-size="15" font-weight="700" fill="#334155" text-anchor="middle">START</text>
+  <line x1="140" y1="158" x2="198" y2="158" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="169" y="148" font-size="11" fill="#64748b" text-anchor="middle">power on</text>
+
+  <!-- State boxes -->
+  <g filter="url(#shadow)">
+    <!-- IDLE -->
+    <rect x="200" y="110" width="180" height="96" rx="12" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+    <path d="M200,122 a12,12 0 0 1 12,-12 h156 a12,12 0 0 1 12,12 v20 h-180 z" fill="#475569"/>
+    <!-- SCAN -->
+    <rect x="470" y="110" width="180" height="96" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <path d="M470,122 a12,12 0 0 1 12,-12 h156 a12,12 0 0 1 12,12 v20 h-180 z" fill="#2563eb"/>
+    <!-- UNLOCKED -->
+    <rect x="740" y="110" width="180" height="96" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <path d="M740,122 a12,12 0 0 1 12,-12 h156 a12,12 0 0 1 12,12 v20 h-180 z" fill="#d97706"/>
+    <!-- OPEN -->
+    <rect x="1010" y="110" width="180" height="96" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <path d="M1010,122 a12,12 0 0 1 12,-12 h156 a12,12 0 0 1 12,12 v20 h-180 z" fill="#0f766e"/>
+    <!-- WEIGHED -->
+    <rect x="1010" y="300" width="180" height="96" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <path d="M1010,312 a12,12 0 0 1 12,-12 h156 a12,12 0 0 1 12,12 v20 h-180 z" fill="#2563eb"/>
+    <!-- CLOSED -->
+    <rect x="1010" y="490" width="180" height="96" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+    <path d="M1010,502 a12,12 0 0 1 12,-12 h156 a12,12 0 0 1 12,12 v20 h-180 z" fill="#0f766e"/>
+    <!-- LOCKED -->
+    <rect x="740" y="490" width="180" height="96" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+    <path d="M740,502 a12,12 0 0 1 12,-12 h156 a12,12 0 0 1 12,12 v20 h-180 z" fill="#d97706"/>
+    <!-- EXIT -->
+    <rect x="40" y="490" width="200" height="96" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+    <path d="M40,502 a12,12 0 0 1 12,-12 h176 a12,12 0 0 1 12,12 v20 h-200 z" fill="#dc2626"/>
+  </g>
+
+  <!-- Box titles -->
+  <g font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">
+    <text x="290" y="131">1 · IDLE</text>
+    <text x="560" y="131">2 · SCANNED</text>
+    <text x="830" y="131">3 · DOOR UNLOCKED</text>
+    <text x="1100" y="131">4 · DOOR OPEN</text>
+    <text x="1100" y="321">5 · WEIGHED</text>
+    <text x="1100" y="511">6 · DOOR CLOSED</text>
+    <text x="830" y="511">7 · DOOR LOCKED</text>
+    <text x="140" y="511">EXIT</text>
+  </g>
+
+  <!-- Box bodies -->
+  <g font-size="13" fill="#334155" text-anchor="middle">
+    <text x="290" y="166">Both doors locked</text>
+    <text x="290" y="186">Waiting for a badge</text>
+    <text x="560" y="166">Person ID recorded</text>
+    <text x="560" y="186">Display: "Left Scan - ID#"</text>
+    <text x="830" y="166">Guard releases the</text>
+    <text x="830" y="186">current door</text>
+    <text x="1100" y="166">Person walks through</text>
+    <text x="1100" y="186">the current door</text>
+    <text x="1100" y="356">Weight recorded</text>
+    <text x="1100" y="376">(first door only)</text>
+    <text x="1100" y="546">Door sensor confirms</text>
+    <text x="1100" y="566">the door is shut</text>
+    <text x="830" y="546">Guard secures the</text>
+    <text x="830" y="566">current door</text>
+    <text x="140" y="546" fill="#991b1b">"exit" from ANY state</text>
+    <text x="140" y="566" fill="#991b1b">stops all 3 processes</text>
+  </g>
+
+  <!-- Transitions -->
+  <g stroke="#334155" stroke-width="2.2" fill="none">
+    <line x1="380" y1="158" x2="468" y2="158" marker-end="url(#arrow)"/>
+    <line x1="650" y1="158" x2="738" y2="158" marker-end="url(#arrow)"/>
+    <line x1="920" y1="158" x2="1008" y2="158" marker-end="url(#arrow)"/>
+    <line x1="1100" y1="206" x2="1100" y2="298" marker-end="url(#arrow)"/>
+    <line x1="1100" y1="396" x2="1100" y2="488" marker-end="url(#arrow)"/>
+    <line x1="1010" y1="538" x2="922" y2="538" marker-end="url(#arrow)"/>
+    <!-- second door: open -> closed, skipping the scale -->
+    <path d="M1190,170 H1240 V526 H1192" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+  </g>
+  <!-- loop back to the other door -->
+  <path d="M830,490 V208" stroke="#0f766e" stroke-width="2.6" fill="none" marker-end="url(#arrowGreen)"/>
+  <!-- return to idle -->
+  <path d="M740,560 H290 V208" stroke="#0f766e" stroke-width="2.6" fill="none" marker-end="url(#arrowGreen)"/>
+
+  <!-- Transition labels -->
+  <g text-anchor="middle">
+    <text x="425" y="142" font-size="11" fill="#64748b">badge scan</text>
+    <text x="425" y="178" font-size="12" font-weight="700" fill="#2563eb" font-family="Consolas, monospace">ls · rs</text>
+    <text x="695" y="142" font-size="11" fill="#64748b">guard unlock</text>
+    <text x="695" y="178" font-size="12" font-weight="700" fill="#d97706" font-family="Consolas, monospace">glu · gru</text>
+    <text x="965" y="142" font-size="11" fill="#64748b">door opens</text>
+    <text x="965" y="178" font-size="12" font-weight="700" fill="#0f766e" font-family="Consolas, monospace">lo · ro</text>
+  </g>
+  <g text-anchor="end">
+    <text x="1090" y="244" font-size="11" fill="#64748b">steps on scale</text>
+    <text x="1090" y="262" font-size="12" font-weight="700" fill="#2563eb" font-family="Consolas, monospace">ws + weight</text>
+    <text x="1090" y="436" font-size="11" fill="#64748b">door closes</text>
+    <text x="1090" y="454" font-size="12" font-weight="700" fill="#0f766e" font-family="Consolas, monospace">lc · rc</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="965" y="526" font-size="11" fill="#64748b">guard lock</text>
+    <text x="965" y="558" font-size="12" font-weight="700" fill="#d97706" font-family="Consolas, monospace">gll · grl</text>
+  </g>
+  <text transform="translate(1260,348) rotate(90)" text-anchor="middle" font-size="11" fill="#64748b">second door: closes without weighing  ·  lc · rc</text>
+
+  <g>
+    <rect x="842" y="318" width="146" height="58" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.2"/>
+    <text x="915" y="338" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">First door locked?</text>
+    <text x="915" y="354" font-size="11" fill="#065f46" text-anchor="middle">switch to the other door</text>
+    <text x="915" y="369" font-size="11" fill="#065f46" text-anchor="middle">and repeat steps 3 to 7</text>
+  </g>
+  <g>
+    <rect x="420" y="574" width="250" height="44" rx="8" fill="#ecfdf5" stroke="#0f766e" stroke-width="1.2"/>
+    <text x="545" y="593" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">Second door locked?</text>
+    <text x="545" y="609" font-size="11" fill="#065f46" text-anchor="middle">airlock is empty, ready for the next person</text>
+  </g>
+
+  <!-- Controller memory -->
+  <g>
+    <rect x="410" y="270" width="340" height="150" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="580" y="298" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Controller memory</text>
+    <text x="580" y="316" font-size="11.5" fill="#64748b" text-anchor="middle">kept while a person is inside the airlock</text>
+    <g font-size="13" fill="#334155">
+      <text x="440" y="344">• Person ID</text>
+      <text x="440" y="366">• Weight</text>
+      <text x="600" y="344">• Current door: L / R</text>
+      <text x="600" y="366">• Stage: 1st / 2nd door</text>
+    </g>
+    <text x="580" y="400" font-size="11.5" fill="#64748b" text-anchor="middle">One set of states serves both doors (9 total).</text>
+  </g>
+
+  <!-- Legend -->
+  <g font-size="12" fill="#334155">
+    <rect x="40" y="650" width="14" height="14" rx="3" fill="#2563eb"/><text x="60" y="662">Sensor data recorded</text>
+    <rect x="210" y="650" width="14" height="14" rx="3" fill="#d97706"/><text x="230" y="662">Guard action</text>
+    <rect x="340" y="650" width="14" height="14" rx="3" fill="#0f766e"/><text x="360" y="662">Door movement</text>
+    <rect x="480" y="650" width="14" height="14" rx="3" fill="#dc2626"/><text x="500" y="662">Shutdown</text>
+    <line x1="590" y1="657" x2="630" y2="657" stroke="#334155" stroke-width="2" stroke-dasharray="7 5"/><text x="638" y="662">Second-door shortcut</text>
+    <text x="800" y="662" fill="#64748b">Unexpected input is ignored: the system stays in its current state.</text>
+  </g>
+</svg>
