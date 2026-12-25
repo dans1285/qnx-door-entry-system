@@ -4,7 +4,7 @@ A real-time, multi-process **airlock door controller** written in C for the **QN
 
 The controller is a **function-pointer state machine**: every state is a C function that returns the next state, so there is no giant `switch` and no duplicated logic for the left and right doors.
 
-**[One-page project report (PDF)](docs/REPORT.pdf)** · [State machine spec](docs/STATE_MACHINE.md)
+**[One-page project report (PDF)](docs/REPORT.pdf)** · **[Design notes: principles, decisions, and problems solved](DESIGN.md)** · [State machine spec](docs/STATE_MACHINE.md)
 
 ![System flow](docs/system-flow.svg)
 
